@@ -894,6 +894,16 @@ class LR2021: public LRxxxx {
     */
     int32_t getRangingResultRaw();
 
+    struct RangingResultExtended_t {
+      float distance;        /*!< Doppler-compensated distance in meters */
+      float velocity;        /*!< Relative radial velocity in meters per second (positive = receding, negative = approaching) */
+      float rssi;            /*!< RSSI in dBm */
+      float snr;             /*!< SNR in dB */
+      uint32_t rawToF1;      /*!< Raw ToF sample 1 */
+      uint32_t rawToF2;      /*!< Raw ToF sample 2 */
+      bool valid;            /*!< Measurement validity flag */
+    };
+
     /*!
       \brief Gets extended ranging result including Doppler relative velocity.
       \param distance_m Pointer to store calculated distance in meters (Doppler-compensated average).
@@ -902,6 +912,21 @@ class LR2021: public LRxxxx {
       \returns \ref status_codes
     */
     int16_t getRangingResultExtended(float* distance_m, float* velocity_mps, float* rssi = NULL);
+
+    /*!
+      \brief Gets extended ranging result into a RangingResultExtended_t structure.
+      \param result Reference to RangingResultExtended_t container.
+      \returns \ref status_codes
+    */
+    int16_t getRangingResultExtended(RangingResultExtended_t& result);
+
+    /*!
+      \brief Start passive ranging listener (stealth rover mode, 0 mW RF transmission).
+      \param filterAddress Address to filter incoming pseudolite packets (optional, 0 = accept all).
+      \param checkLen Number of address bytes to check (default: 4).
+      \returns \ref status_codes
+    */
+    int16_t startPassiveRanging(uint32_t filterAddress = 0x00000000, uint8_t checkLen = 4);
     
     /*!
       \brief Get GFSK Rx statistics.

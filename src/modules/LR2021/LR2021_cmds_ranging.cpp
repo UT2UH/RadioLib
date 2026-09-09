@@ -224,4 +224,42 @@ int16_t LR2021::getRangingResultExtended(float* distance_m, float* velocity_mps,
   return(RADIOLIB_ERR_NONE);
 }
 
+int16_t LR2021::getRangingResultExtended(RangingResultExtended_t& result) {
+  if(this->bandwidthKhz <= 0.0f) {
+    result.valid = false;
+    return(RADIOLIB_ERR_INVALID_BANDWIDTH);
+  }
+
+  uint32_t rng1 = 0;
+  uint32_t rng2 = 0;
+  uint8_t rawRssi = 0;
+  int16_t state = getRangingResult(RADIOLIB_LR2021_RANGING_RESULT_TYPE_RAW_EXT, &rng1, &rawRssi, &rng2);
+  if(state != RADIOLIB_ERR_NONE) {
+    result.valid = false;
+    return(state);
+  }
+
+  result.rawToF1 = rng1;
+  result.rawToF2 = rng2;
+  float d1 = (float)((int32_t)rng1) * 150.0f / (4.096f * this->bandwidthKhz);
+  float d2 = (float)((int32_t)rng2) * 150.0f / (4.096f * this->bandwidthKhz);
+
+  result.distance = (d1 + d2) / 2.0f;
+  float t_sym = (float)(1UL << this->spreadingFactor) / (this->bandwidthKhz * 1000.0f);
+  float delta_t = 12.0f * t_sym;
+  result.velocity = (delta_t > 0.0f) ? ((d2 - d1) / delta_t) : 0.0f;
+  result.rssi = (float)rawRssi / -2.0f;
+  result.snr = this->getSNR();
+  result.valid = true;
+  return(RADIOLIB_ERR_NONE);
+}
+
+int16_t LR2021::startPassiveRanging(uint32_t filterAddress, uint8_t checkLen) {
+  if(filterAddress != 0) {
+    int16_t state = setRangingAddress(filterAddress, checkLen);
+    RADIOLIB_ASSERT(state);
+  }
+  return(this->startReceive());
+}
+
 #endif
