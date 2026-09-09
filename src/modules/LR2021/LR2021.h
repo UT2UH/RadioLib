@@ -858,6 +858,50 @@ class LR2021: public LRxxxx {
       \returns \ref status_codes
     */
     int16_t getRangingStats(uint16_t* exchangeValid, uint16_t* requestValid, uint16_t* responseDone, uint16_t* timeout, uint16_t* requestDiscarded);
+
+    /*!
+      \brief Execution method for ranging.
+      \param master Whether to execute ranging in master mode (true) or slave mode (false).
+      \param addr Ranging address to be used.
+      \returns \ref status_codes
+    */
+    int16_t range(bool master, uint32_t addr, float* distance = NULL, float* rssi = NULL, uint32_t timeoutMs = 150);
+
+    /*!
+      \brief Interrupt-driven ranging method.
+      \param master Whether to execute ranging in master mode (true) or slave mode (false).
+      \param addr Ranging address to be used.
+      \param checkLen Length of address bits to check on slave (0 to 32 bits, default 32 = exact match).
+      \returns \ref status_codes
+    */
+    int16_t startRanging(bool master, uint32_t addr, uint8_t checkLen = 32);
+
+    /*!
+      \brief Clean up after ranging is done. Will set modem back to LoRa mode.
+      \returns \ref status_codes
+    */
+    int16_t finishRanging();
+
+    /*!
+      \brief Gets ranging result of the last ranging exchange in meters.
+      \returns Ranging result in meters.
+    */
+    float getRangingResult();
+
+    /*!
+      \brief Gets raw ranging result.
+      \returns Ranging result in arbitrary raw units.
+    */
+    int32_t getRangingResultRaw();
+
+    /*!
+      \brief Gets extended ranging result including Doppler relative velocity.
+      \param distance_m Pointer to store calculated distance in meters (Doppler-compensated average).
+      \param velocity_mps Pointer to store relative radial velocity in meters per second (positive = receding, negative = approaching).
+      \param rssi Pointer to store RSSI of the ranging exchange in dBm (optional, can be NULL).
+      \returns \ref status_codes
+    */
+    int16_t getRangingResultExtended(float* distance_m, float* velocity_mps, float* rssi = NULL);
     
     /*!
       \brief Get GFSK Rx statistics.
