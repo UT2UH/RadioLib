@@ -256,7 +256,7 @@ int16_t LR2021::getRangingResultExtended(RangingResultExtended_t& result) {
 
 int16_t LR2021::startPassiveRanging(uint32_t filterAddress, uint8_t checkLen) {
   if(filterAddress != 0) {
-    int16_t state = setRangingAddress(filterAddress, checkLen);
+    int16_t state = setRangingAddr(filterAddress, checkLen);
     RADIOLIB_ASSERT(state);
   }
   return(this->startReceive());
