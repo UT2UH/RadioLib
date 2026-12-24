@@ -342,10 +342,10 @@
 
 // RADIOLIB_LR11X0_CMD_SET_MODULATION_PARAMS
 #define RADIOLIB_LR11X0_LORA_BW_7_812                           (0x00UL << 0)   //  3     0     LoRa bandwidth: 7.812 kHz
-#define RADIOLIB_LR11X0_LORA_BW_10_417                          (0x08UL << 0)   //  3     0
-#define RADIOLIB_LR11X0_LORA_BW_15_625                          (0x01UL << 0)   //  3     0
-#define RADIOLIB_LR11X0_LORA_BW_20                              (0x09UL << 0)   //  3     0
-#define RADIOLIB_LR11X0_LORA_BW_31_25                           (0x02UL << 0)   //  3     0     LoRa bandwidth: 31.25 kHz
+#define RADIOLIB_LR11X0_LORA_BW_10_417                          (0x08UL << 0)   //  3     0                     10.417 kHz  
+#define RADIOLIB_LR11X0_LORA_BW_15_625                          (0x01UL << 0)   //  3     0                     15.625 kHz
+#define RADIOLIB_LR11X0_LORA_BW_20_835                          (0x09UL << 0)   //  3     0                     20.835 kHz
+#define RADIOLIB_LR11X0_LORA_BW_31_25                           (0x02UL << 0)   //  3     0                     31.25 kHz
 #define RADIOLIB_LR11X0_LORA_BW_41_67                           (0x0AUL << 0)   //  3     0                     41.67 kHz
 #define RADIOLIB_LR11X0_LORA_BW_62_5                            (0x03UL << 0)   //  7     0                     62.5 kHz
 #define RADIOLIB_LR11X0_LORA_BW_83_34                           (0x0BUL << 0)   //  3     0                     83.34 kHz
