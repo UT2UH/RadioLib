@@ -569,8 +569,33 @@ int16_t LR11x0::setBandwidth(uint32_t bw) {
 
   // check allowed bandwidth values
   switch(bw)  {
+    case(7800): // approximate
+    case(7812): // not exact, but the closest match for integer division
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_7_812;
+      break;
+    case(10400): // approximate
+    case(10417): // not exact, but the closest match for integer division
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_10_417;
+      break;
+    case(15600): // approximate
+    case(15625): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_15_625;
+      break;
+    case(20800): // approximate
+    case(20835): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_20_835;
+      break;
+    case(31250): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_31_25;
+      break;
+    case(41670): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_41_67;
+      break;
     case(62500): // exact
       this->bandwidth = RADIOLIB_LR11X0_LORA_BW_62_5;
+      break;
+    case(83340): // exact
+      this->bandwidth = RADIOLIB_LR11X0_LORA_BW_83_34;
       break;
     case(203125): // exact
     case(RADIOLIB_UNIT_KILO(203)): // approximate
